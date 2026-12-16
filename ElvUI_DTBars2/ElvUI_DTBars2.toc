@@ -1,4 +1,4 @@
-## X-Mortoize-Release: 2026.12.16-Mortoize-RC1
+## X-Mortoize-Release: 2026.12.16-Mortoize-RC2
 ## X-Mortoize-Build: 2026.12.16-Mortoize-ElvUI7-RC1
 ## X-Mortoize-Cohort: 2026.12.16-Mortoize-ElvUI7-RC1
 ## Interface: 30300
