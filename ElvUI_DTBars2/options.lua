@@ -1,4 +1,4 @@
-﻿local E, _, V, P, G = unpack(ElvUI);
+local E, _, V, P, G = unpack(ElvUI);
 local L = E.Libs.ACL:GetLocale('ElvUI', E.global.general.locale or 'enUS')
 local tcopy = table.copy
 local DT = E:GetModule('DataTexts')
@@ -258,7 +258,7 @@ function DB:GetOptions()
 					type = 'select',
 					name = L["Growth Direction"],
 					get = function(info) return E.db.dtbars[panelname].growth end,
-					set = function(info, value) E.db.dtbars[panelname].growth = value; DB:Resize(); DT:UpdateAllDimensions() end,
+					set = function(info, value) E.db.dtbars[panelname].growth = value; DB:Resize(); DB:Update() end,
 					values = {
 						["HORIZONTAL"] = L["Horizontal"],
 						["VERTICAL"] = L["Vertical"],
@@ -316,14 +316,14 @@ function DB:GetOptions()
 					name = L["Hide In Combat"],
 					type = 'toggle',
 					get = function() return E.db.dtbars[panelname].combatHide end,
-					set = function(info, value) E.db.dtbars[panelname].combatHide = value; end,
+					set = function(info, value) E.db.dtbars[panelname].combatHide = value; DB:Update() end,
 				},
 				vehicleHide = {
 					order = 12,
 					name = L["Hide In Vehicle"],
 					type = 'toggle',
 					get = function() return E.db.dtbars[panelname].vehicleHide end,
-					set = function(info, value) E.db.dtbars[panelname].vehicleHide = value; end,
+					set = function(info, value) E.db.dtbars[panelname].vehicleHide = value; DB:Update() end,
 				},
 				--Advanced
 				anchor = {

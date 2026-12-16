@@ -1,0 +1,1 @@
+Source and extracted-installer tests use the exact pinned Mortoize ElvUI7 peer. Frame primitives are explicit offline fixtures. These tests do not claim client rendering, combat security or ingame acceptance.

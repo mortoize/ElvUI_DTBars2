@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "addon": "ElvUI_DTBars2",
+  "repository": "mortoize/ElvUI_DTBars2",
+  "version": "2026.12.16-Mortoize-RC1",
+  "asset": "ElvUI_DTBars2-2026.12.16-Mortoize-RC1.zip",
+  "roots": [
+    "ElvUI_DTBars2"
+  ],
+  "native_versions": {
+    "ElvUI_DTBars2": "8.1.5.0015"
+  },
+  "files": {
+    "ElvUI_DTBars2/core.lua": "ElvUI_DTBars2/core.lua",
+    "ElvUI_DTBars2/ElvUI_DTBars2.toc": "ElvUI_DTBars2/ElvUI_DTBars2.toc",
+    "ElvUI_DTBars2/options.lua": "ElvUI_DTBars2/options.lua",
+    "ElvUI_DTBars2/locales/english.lua": "ElvUI_DTBars2/locales/english.lua",
+    "ElvUI_DTBars2/locales/load_locales.xml": "ElvUI_DTBars2/locales/load_locales.xml",
+    "ElvUI_DTBars2/locales/russian.lua": "ElvUI_DTBars2/locales/russian.lua",
+    "ElvUI_DTBars2/COMPATIBILITY.md": "COMPATIBILITY.md"
+  },
+  "expected_tests": 1,
+  "test_directory": "tests",
+  "repository_layout": "addon_roots",
+  "base_branch": "master",
+  "core_peer": {
+    "repository": "mortoize/ElvUI",
+    "directory": "_ElvUI7",
+    "commit": "52afcbcd0429596157ebaeb90d04e7b1916e48c0"
+  }
+}

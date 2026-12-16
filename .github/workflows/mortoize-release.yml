@@ -1,0 +1,62 @@
+name: Mortoize maintenance installer
+on:
+  push:
+    branches: [master, "feature/**", "fix/**"]
+    tags: ['v2026.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mortoize-maintenance-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: addon
+env:
+  ELVUI7_CORE_PATH: ${{ github.workspace }}/_ElvUI7
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: addon
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mortoize/ElvUI
+          ref: 52afcbcd0429596157ebaeb90d04e7b1916e48c0
+          path: _ElvUI7
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install lupa==2.8
+      - run: python -X utf8 -B Development/mortoize_release.py ci
+      - run: git diff --exit-code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintenance-installer
+          path: addon/dist/*
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v2026.')
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: addon
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: maintenance-installer
+          path: addon/dist
+      - name: Verify and publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -B Development/mortoize_release.py publish
