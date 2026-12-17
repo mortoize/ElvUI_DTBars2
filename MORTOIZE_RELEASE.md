@@ -1,5 +1,7 @@
-# ElvUI_DTBars2 2026.12.16-Mortoize-RC2
+# ElvUI_DTBars2 2026.12.17-Mortoize-RC1
 
-Fixes the DTBars2 options error caused by the old screenwidth/screenheight field names. New and existing panel size/offset controls now use the native ElvUI7 screenWidth/screenHeight fields, retaining the Eyefinity offset limit. Existing settings, native panel ownership and confirmation flows remain unchanged.
+Accepted ElvUI7 compatibility adapters and preserved native settings/profile ownership. Upstream addon version and credits remain unchanged.
 
-Source and actual-ZIP regressions run the real plugin options event and AceConfig validation with native UIScale dimensions, ordinary/scaled/multi-monitor resolutions and panel editing/creation/deletion callbacks on both Lua engines. Reviewed with core7.01 Mortoize RC3 (commit cfd643ff); compatibility uses the documented API1 capability, not matching RC labels. Native acceptance pending; this remains a feature candidate.
+Accepted by the user on 2026-12-17; integrated into our own designated base. Numbered RC; broader raid/combat/performance acceptance is not claimed. Source and actual ZIP gates are required.
+
+Install the matched ElvUI7 core roots together. Compatibility depends on API1 and optional capabilities, not equal package versions. See COMPATIBILITY.md for the reviewed, linked release set.

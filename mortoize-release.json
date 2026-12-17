@@ -2,8 +2,8 @@
   "schema": 1,
   "addon": "ElvUI_DTBars2",
   "repository": "mortoize/ElvUI_DTBars2",
-  "version": "2026.12.16-Mortoize-RC2",
-  "asset": "ElvUI_DTBars2-2026.12.16-Mortoize-RC2.zip",
+  "version": "2026.12.17-Mortoize-RC1",
+  "asset": "ElvUI_DTBars2-2026.12.17-Mortoize-RC1.zip",
   "roots": [
     "ElvUI_DTBars2"
   ],

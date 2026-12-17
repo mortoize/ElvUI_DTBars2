@@ -1,42 +1,73 @@
-# ElvUI7 candidate compatibility
+# ElvUI7 compatibility — accepted maintenance release
 
-DTBars2 feature candidate: **2026.12.16-Mortoize-RC2**.
-Reviewed core: **ElvUI7.01 / 2026.12.16-Mortoize-RC3**, commit
-`cfd643ff2ae57318ceb2827c9b4d80b1e58c1503`.
-It targets original WotLK 3.3.5a (12340 / Interface 30300), Lua 5.1 and LuaJIT.
+Original WotLK 3.3.5a / build 12340 / Interface 30300; Lua 5.1 and LuaJIT.
+The upstream core version remains **7.01**. Maintained core package:
+**2026.12.17-Mortoize-RC6**; Mortoize API **1**, optional
+`optionsNavigation=1` and `tooltipLayout=1`.
 
-When using ElvUI, install all three directories from the same Mortoize ElvUI
-package: `ElvUI`, `ElvUI_Libraries`, `ElvUI_Options`. Remove the obsolete
-`ElvUI_OptionsUI` directory after a complete backup. Required Mortoize API: **1**.
-Standalone products retain their standalone behavior.
+Install `ElvUI`, `ElvUI_Libraries` and `ElvUI_Options` together from the same
+core ZIP. Back up the entire existing addons and WTF before upgrading; remove
+the obsolete `ElvUI_OptionsUI` folder only after that backup. Keep SavedVariables.
+Profile conversion retains the original ElvUI6 snapshot. RoleUISync keeps its
+original templates and derives apply views; its schema2 exports are unreadable
+by older binaries. Downgrading requires the matching old packages and WTF backup.
 
-Pinned source family:
+The following own releases form the reviewed set. Matching release labels are
+not a runtime requirement: API/capability/data schemas decide compatibility.
+CI dependency commit pins identify reproducible reviewed inputs, not upper
+runtime version limits. Standalone products keep their standalone behavior.
 
-- [ElvUI 7.01, BigTerrick 4f7e28a5](https://github.com/BigTerrick/ElvUI/commit/4f7e28a5a26c5f462e64d339c493cc5fa8229e87)
-- [AddOnSkins 1.07, BigTerrick 9e11ca10](https://github.com/BigTerrick/ElvUI_AddOnSkins/commit/9e11ca1097472a1ae058306b474bd3e2505aad6c)
-- [Enhanced 1.06, BigTerrick 973e3cd1](https://github.com/BigTerrick/ElvUI_Enhanced/commit/973e3cd1c3f84494aa4feb3265db6369bff98fb7)
+| Package | Own release |
+| --- | --- |
+| ElvUI_InspectData | [0.4.18-RC1](https://github.com/mortoize/InspectData-WOTLK/releases/tag/v0.4.18-RC1) |
+| ElvUI_GearLens | [0.18.11-RC1](https://github.com/mortoize/GearLens-WOTLK/releases/tag/v0.18.11-RC1) |
+| ElvUI_GRM | [2.9.8-RC1](https://github.com/mortoize/GRM-WOTLK/releases/tag/v2.9.8-RC1) |
+| ElvUI_GuildDKP | [0.16.7-RC1](https://github.com/mortoize/GuildDKP-WOTLK/releases/tag/v0.16.7-RC1) |
+| RoleUISync | [0.4.27-RC1](https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.27-RC1) |
+| ElvUI_CarboniteRevisited | [0.4.13-RC1](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.13-RC1) |
+| Mortoizes_RaidCooldowns | [0.1.13-RC1](https://github.com/mortoize/RaidCooldowns-WOTLK/releases/tag/v0.1.13-RC1) |
+| Mortoizes_Auctions | [0.2.8-RC1](https://github.com/mortoize/Auctions-WOTLK/releases/tag/v0.2.8-RC1) |
+| Mortoizes_RaidFails | [0.10.7-RC1](https://github.com/mortoize/RaidFails-WOTLK/releases/tag/v0.10.7-RC1) |
+| Mortoizes_RaidHelper | [0.1.8-RC1](https://github.com/mortoize/RaidHelper-WOTLK/releases/tag/v0.1.8-RC1) |
+| DeathRollMate | [2.2.4-RC1](https://github.com/mortoize/DeathRollMate-WOTLK/releases/tag/v2.2.4-RC1) |
+| ElvUI_PlayerAlias | [0.3.12-RC3](https://github.com/mortoize/PlayerAlias-WOTLK/releases/tag/v0.3.12-RC3) |
+| Mortoizes_AutoFlood | [0.2.4-RC1](https://github.com/mortoize/AutoFlood-WOTLK/releases/tag/v0.2.4-RC1) |
+| Mortoizes_WhisperHelper | [0.2.4-RC1](https://github.com/mortoize/WhisperHelper-WOTLK/releases/tag/v0.2.4-RC1) |
+| MortoizeStabilityMonitor | [0.3.4-RC1](https://github.com/mortoize/StabilityMonitor-WOTLK/releases/tag/v0.3.4-RC1) |
+| DataStore-WOTLK | [0.2.5-RC1](https://github.com/mortoize/DataStore-WOTLK/releases/tag/v0.2.5-RC1) |
+| Mortoizes_RealmTools | [0.6.3-RC1](https://github.com/mortoize/RealmTools-WOTLK/releases/tag/v0.6.3-RC1) |
+| ElvUI | [2026.12.17-Mortoize-RC6](https://github.com/mortoize/ElvUI/releases/tag/v2026.12.17-Mortoize-RC6) |
+| ElvUI_AddOnSkins | [2026.12.17-Mortoize-RC1](https://github.com/mortoize/ElvUI_AddOnSkins/releases/tag/v2026.12.17-Mortoize-RC1) |
+| ElvUI_ProjectZidras | [2026.12.17-Mortoize-RC1](https://github.com/mortoize/ElvUI_ProjectZidras/releases/tag/v2026.12.17-Mortoize-RC1) |
+| ElvUI_Enhanced | [2026.12.17-Mortoize-RC1](https://github.com/mortoize/ElvUI_Enhanced/releases/tag/v2026.12.17-Mortoize-RC1) |
+| ElvUI_CustomTweaks | [2026.12.17-Mortoize-RC1](https://github.com/mortoize/ElvUI_CustomTweaks/releases/tag/v2026.12.17-Mortoize-RC1) |
+| ElvUI_DTBars2 | [2026.12.17-Mortoize-RC1](https://github.com/mortoize/ElvUI_DTBars2/releases/tag/v2026.12.17-Mortoize-RC1) |
+| ElvUI_MicrobarEnhancement | [2026.12.17-Mortoize-RC1](https://github.com/mortoize/ElvUI_MicrobarEnhancement/releases/tag/v2026.12.17-Mortoize-RC1) |
 
-Compatibility requires the Mortoize ElvUI7 API1 panel adapter, not matching RC
-labels. The previously reviewed companion RC1 packages remain compatible with
-this DTBars2 RC2 and core RC3. The TOC cohort field records the original reviewed
-ElvUI7 family. Exact installer and file SHA256 values are recorded in the
-deployment receipt. Native upstream Version fields are retained in forks;
-`X-Mortoize-Release` identifies the maintained fork candidate.
+Upstream source provenance is retained in Git history and native credits:
+[BigTerrick core 4f7e28a5](https://github.com/BigTerrick/ElvUI/commit/4f7e28a5a26c5f462e64d339c493cc5fa8229e87),
+[AddOnSkins 9e11ca10](https://github.com/BigTerrick/ElvUI_AddOnSkins/commit/9e11ca1097472a1ae058306b474bd3e2505aad6c),
+[Enhanced 973e3cd1](https://github.com/BigTerrick/ElvUI_Enhanced/commit/973e3cd1c3f84494aa4feb3265db6369bff98fb7).
+Native addon versions remain unchanged; `X-Mortoize-Release` identifies our package.
 
-RC2 fixes options construction with the native `E.screenWidth` and
-`E.screenHeight` fields, including new/existing panels and advanced offsets.
-The numeric Eyefinity offset limit is retained. The screen values remain owned
-and refreshed by the core; DTBars2 only reads them while building its options.
-No saved profile/global setting is rewritten by opening the options. Native
-panel ownership, profile storage and creation/deletion confirmations are retained.
-Source and extracted-ZIP regressions invoke the actual LibElvUIPlugin options
-event, AceConfig validator and native UIScale producer on Lua5.1 and LuaJIT.
+`E:MortoizeOpenOptions(path)` accepts group-key arrays or comma-separated paths.
+Deep links and native EC search keep the product's inner navigation visible.
+No shared AceConfig widget prototype is patched. Profile, Note, inspect, score,
+SavedVariables and protocol owners remain unchanged.
 
-Profile conversion retains the first original ElvUI6 snapshot. RoleUISync
-retains original templates/states and derives apply views. Its new export payload
-uses schema2 (RUI1 transport and Graph1 storage remain unchanged). Older binaries
-cannot read those new exports. Before any downgrade, restore the complete matching
-addon package and its pre-upgrade WTF backup while the game is closed.
+Tooltip finalization reads bounded geometry immediately and once on the next
+frame, cancelling stale work on hide/clear. It does not change content, fonts,
+anchors, scores or player data. Normal operation requires no diagnostic capture.
+`/mtip start` is an optional bounded geometry-only diagnostic; `/mtip export`
+copies transient geometry without text, names, GUIDs or item links. Capture itself
+can finalize layout, so visual acceptance must run with capture stopped.
+`/mtip layoutoff` and `/mtip layouton` are RAM-only A/B controls; reload restores
+the default. The export ScrollFrame uses the native named-frame contract.
 
-Offline source/installer verification and ingame acceptance are separate.
-This is a feature-branch test candidate, not an accepted stable release.
+The user accepted the migrated configuration/tooltip behavior and the final
+PlayerAlias viewport fix on 2026-12-17 and authorized own-base integration and
+closure. This RC records that observed acceptance; it does not claim exhaustive
+raid/combat/locale/performance or every third-party addon acceptance. Source and
+actual installer tests run on both Lua engines. The core RC6 changes release
+metadata/documentation only relative to the accepted RC5 Lua implementation.
+Exact source commits, file hashes and test evidence accompany each release.
